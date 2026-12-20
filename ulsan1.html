@@ -542,31 +542,71 @@ margin:25px 0;
 
 .sns-links a{
 display:flex;
+flex-direction:column;
 align-items:center;
 justify-content:center;
-min-height:48px;
-padding:8px 3px;
-border-radius:8px;
+gap:9px;
+width:100%;
+min-width:0;
+height:94px;
+padding:12px 2px;
+border-radius:12px;
 color:#ffffff;
+text-align:center;
+box-shadow:0 4px 9px rgba(20,43,57,.10);
+transition:transform .2s,filter .2s;
+}
+
+.sns-links a:active{
+transform:scale(.96);
+filter:brightness(.9);
+}
+
+.sns-links a:focus-visible{
+outline:3px solid var(--primary);
+outline-offset:3px;
+}
+
+.sns-links svg{
+display:block;
+width:30px;
+height:30px;
+flex:0 0 30px;
+color:#ffffff;
+}
+
+.sns-links span{
+display:block;
+width:100%;
+margin:0;
+padding:0;
 font-size:13px;
 font-weight:800;
+line-height:1.4;
+letter-spacing:-.4px;
 text-align:center;
+white-space:nowrap;
 }
 
 .blog{
-background:#03a94d;
+background:#008c42;
 }
 
 .clip{
-background:#008b72;
+background:#008575;
 }
 
 .instagram{
-background:#a53d83;
+background:linear-gradient(
+145deg,
+#7743b5,
+#b13c87,
+#cf5149
+);
 }
 
 .youtube{
-background:#d72b2b;
+background:#df2020;
 }
 
 .site-footer{
@@ -668,6 +708,24 @@ font-size:16px;
 gap:6px;
 }
 
+.sns-links a{
+height:88px;
+gap:8px;
+padding:10px 2px;
+border-radius:10px;
+}
+
+.sns-links svg{
+width:28px;
+height:28px;
+flex-basis:28px;
+}
+
+.sns-links span{
+font-size:clamp(10px,3.2vw,13px);
+letter-spacing:-.5px;
+}
+
 }
 
 @media(min-width:768px){
@@ -682,6 +740,20 @@ top:14%;
 
 .section-card{
 padding:36px;
+}
+
+.sns-links a{
+height:108px;
+}
+
+.sns-links svg{
+width:34px;
+height:34px;
+flex-basis:34px;
+}
+
+.sns-links span{
+font-size:15px;
 }
 
 }
@@ -1265,8 +1337,28 @@ class="blog"
 href="https://m.blog.naver.com/kimsuyoung0118"
 target="_blank"
 rel="noopener noreferrer"
+aria-label="네이버 블로그 바로가기"
 >
-네이버 블로그
+
+<svg
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+aria-hidden="true"
+>
+<path d="M12 7C9 4 5 4 2 5v15c4-1 7-1 10 2 3-3 6-3 10-2V5c-3-1-7-1-10 2z"/>
+<path d="M12 7v15"/>
+<path d="M5 9c2-.2 3 .1 4 1"/>
+<path d="M5 13c2-.2 3 .1 4 1"/>
+<path d="M15 10c1-.9 2-1.2 4-1"/>
+<path d="M15 14c1-.9 2-1.2 4-1"/>
+</svg>
+
+<span>블로그</span>
+
 </a>
 
 <a
@@ -1274,8 +1366,28 @@ class="clip"
 href="https://naver.me/GtYTKGOO"
 target="_blank"
 rel="noopener noreferrer"
+aria-label="네이버 클립 바로가기"
 >
-네이버 클립
+
+<svg
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+aria-hidden="true"
+>
+<rect x="3" y="8" width="18" height="13" rx="2"/>
+<path d="M3 8l17-5"/>
+<path d="M3 8V5l16-4 1 2"/>
+<path d="M7 4l3 3"/>
+<path d="M13 2.5l3 3"/>
+<path d="M10 12l5 3-5 3z" fill="currentColor" stroke="none"/>
+</svg>
+
+<span>클립</span>
+
 </a>
 
 <a
@@ -1283,8 +1395,25 @@ class="instagram"
 href="https://www.instagram.com/technician_kim_pro_82/"
 target="_blank"
 rel="noopener noreferrer"
+aria-label="인스타그램 바로가기"
 >
-인스타그램
+
+<svg
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+aria-hidden="true"
+>
+<rect x="3" y="3" width="18" height="18" rx="5"/>
+<circle cx="12" cy="12" r="4"/>
+<circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+</svg>
+
+<span>인스타그램</span>
+
 </a>
 
 <a
@@ -1292,8 +1421,30 @@ class="youtube"
 href="https://www.youtube.com/channel/UCo3Bu9YAJvMjAS2i_94Z3fQ"
 target="_blank"
 rel="noopener noreferrer"
+aria-label="유튜브 바로가기"
 >
-유튜브
+
+<svg
+viewBox="0 0 24 24"
+fill="none"
+aria-hidden="true"
+>
+<rect
+x="2"
+y="5"
+width="20"
+height="14"
+rx="4"
+fill="currentColor"
+/>
+<path
+d="M10 8.5l6 3.5-6 3.5z"
+fill="#df2020"
+/>
+</svg>
+
+<span>유튜브</span>
+
 </a>
 
 </nav>
